@@ -189,12 +189,13 @@
    <b>enum</b> <i>identifier</i> <b>=</b> <i>expression</i> <b>;</b>
 
 <i>script:</i>
-   <b>script</b> <i>script-id</i> <i>script-parameter-list</i> <i>script-type</i> <i>script-flag</i> <i>statement</i>
+   <b>script</b> <i>script-id</i> <i>script-parameter-list</i> <i>script-type</i>
+      <i>script-flag</i> <i>statement</i>
 
 <i>script-id:</i>
    <b>&lt;&lt; 0 &gt;&gt;</b>
-   // Function calls are ignored when parsing the expression because they
-   // conflict with the start of the parameter list.
+   // Parsing of function calls is ignored in the expression because
+   // it conflicts with the start of the parameter list.
    <i>expression</i>
 
 <i>script-parameter-list:</i>
@@ -294,13 +295,14 @@
    <i>palette-range-list</i> <b>,</b> <i>palette-range</i>
 
 <i>palette-range:</i>
-   // Assignment is ignored in the second expression because it will conflict
-   // with the assignment token that follows.
+   // Parsing of assignments is ignored in the second expression
+   // because it conflicts with the assignment token that follows.
    <i>expression</i> <b>:</b> <i>expression</i> <b>=</b> <i>palette-range-value</i>
 
 <i>palette-range-value:</i>
    <i>expression</i> <b>:</b> <i>expression</i>
-   <b>[</b> <i>expression</i> <b>,</b> <i>expression</i> <b>,</b> <i>expression</i> <b>] : [</b> <i>expression</i> <b>,</b> <i>expression</i> <b>,</b> <i>expression</i> <b>]</b>
+   <b>[</b> <i>expression</i> <b>,</b> <i>expression</i> <b>,</b> <i>expression</i> <b>] :</b>
+      <b>[</b> <i>expression</i> <b>,</b> <i>expression</i> <b>,</b> <i>expression</i> <b>]</b>
 
 <i>format-item:</i>
    <i>format-cast</i> <b>:=</b> <i>expression</i>

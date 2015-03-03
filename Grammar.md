@@ -248,8 +248,10 @@
    <b>return</b> <i>expression</i> <b>;</b>
    <b>return</b> <i>expression</i> <b>:=</b> <i>block-statement</i>
    <b>goto</b> <i>identifier</i> <b>;</b>
+   <i>assert-statement</i>
    <i>format-item</i> <b>;</b>
    <i>palette-translation</i> <b>;</b>
+   <i>inline-assembly</i>
    <i>expression</i> <b>;</b>
    <i>expression</i> <b>:=</b> <i>block-statement</i>
    <b>;</b>
@@ -269,6 +271,56 @@
    <b>default :</b>
    <i>import-statement</i>
    <i>statement</i>
+
+<i>for-initialization:</i>
+   <i>declaration</i>
+   <i>expression-list</i> <b>;</b>
+   <b>;</b>
+
+<i>for-condition:</i>
+   <i>expression</i> <b>;</b>
+   <b>;</b>
+
+<i>for-increment:</i>
+   <i>expression-list</i>
+   <i>(empty)</i>
+
+<i>palette-translation:</i>
+   <b>createtranslation (</b> <i>expression</i> <b>)</b>
+   <b>createtranslation (</b> <i>expression</i> <b>,</b> <i>palette-range-list</i> <b>)</b>
+
+<i>palette-range-list:</i>
+   <i>palette-range</i>
+   <i>palette-range-list</i> <b>,</b> <i>palette-range</i>
+
+<i>palette-range:</i>
+   // Assignment is ignored in the second expression because it will conflict
+   // with the assignment token that follows.
+   <i>expression</i> <b>:</b> <i>expression</i> <b>=</b> <i>palette-range-value</i>
+
+<i>palette-range-value:</i>
+   <i>expression</i> <b>:</b> <i>expression</i>
+   <b>[</b> <i>expression</i> <b>,</b> <i>expression</i> <b>,</b> <i>expression</i> <b>] : [</b> <i>expression</i> <b>,</b> <i>expression</i> <b>,</b> <i>expression</i> <b>]</b>
+
+<i>format-item:</i>
+   <i>format-cast</i> <b>:=</b> <i>expression</i>
+   <i>format-item</i> <b>,</b> <i>format-cast</i> <b>:=</b> <i>expression</i>
+
+<i>assert-statement:</i>
+   <b>assert (</b> <i>expression</i> <b>) ;</b>
+   <b>assert (</b> <i>expression</i> <b>,</b> <i>string</i> <b>) ;</b>
+   <b>static assert (</b> <i>expression</i> <b>) ;</b>
+   <b>static assert (</b> <i>expression</i> <b>,</b> <i>string</i> <b>) ;</b>
+
+// The newline character becomes significant for inline-assembly.
+// It is the terminating token of a line of inline-assembly code.
+<i>inline-assembly:</i>
+   <b>&gt;</b> <i>identifier</i> <i>newline</i>
+   <b>&gt;</b> <i>identifier</i> <i>inline-assembly-argument-list</i> <i>newline</i>
+
+<i>inline-assembly-argument-list:</i>
+   <i>expression</i>
+   <i>inline-assembly-argument-list</i> <b>,</b> <i>expression</i>
 </pre>
 
 ## Keywords

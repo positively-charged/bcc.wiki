@@ -1,5 +1,3 @@
-<h3>enum</h3>
-
 An <code>enum</code> is used to create a group of constants.
 
 ```

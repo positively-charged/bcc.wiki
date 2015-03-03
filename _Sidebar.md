@@ -1,6 +1,7 @@
 * [Home](https://github.com/wormt/bcc/wiki)
 
 ##### Language
+* [Grammar](https://github.com/wormt/bcc/wiki/Grammar)
 * [Scope](https://github.com/wormt/bcc/wiki/Scope)
 * [Expressions](https://github.com/wormt/bcc/wiki/Expressions)
   * [Logical AND and OR Operators](https://github.com/wormt/bcc/wiki/Logical-AND-and-OR-Operators)

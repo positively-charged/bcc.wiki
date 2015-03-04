@@ -1,66 +1,8 @@
-There are new keywords: `enum`, `false`, `fixed`, `region`, `struct`, `true`, and `upmost`. `fixed` is currently reserved but is not used. In acc, the `goto` keyword is reserved but is not used; in bcc, it is used to represent the goto statement.
-
-The following keywords can be used as names for your objects and are no longer reserved: `define`, `include`, `print`, `printbold`, `log`, `hudmessage`, `hudmessagebold`, `nocompact`, `wadauthor`, `nowadauthor`, `acs_executewait`, `encryptstrings`, `library`, `libdefine`, `strparam`, and `strcpy`.
-
----
-
 It is not necessary to `#include "zcommon.acs"` in order to use the boolean literals. The boolean literals `true` and `false` are now keywords. `true` is the value 1, and `false` is the value 0.
 
 ---
 
 The following directives are not supported: `#wadauthor` and `#nowadauthor`
-
----
-
-When a script has no parameters, the `void` keyword is not necessary. The parentheses are not required either.
-
-```
-// These are all the same.
-script 1 ( void ) {}
-script 1 () {}
-script 1 {}
-```
-
----
-
-When creating a function, the `function` keyword is not necessary. If the function has no parameters, the `void` keyword is not necessary.
-
-```
-// These are all the same.
-function void f( void ) {}
-function void f() {}
-void f() {}
-```
-
----
-
-When a function returns a value, it is not necessary to have a return statement at the end of the function. (In fact, as of this time, it is possible to skip the return statement entirely. It's possible, but __don't__ do this.)
-
-```
-// Get absolute value of number.
-int abs( int number ) {
-   if ( number < 0 ) {
-      return number * -1;
-   }
-   else {
-      return number;
-   }
-}
-```
-
----
-
-The name of a function or script parameter is not required. You still need to pass an argument, but you won't be able to use such a parameter. This can be used to indicate a parameter is no longer used.
-
-```
-int sum( int used1, int, int used2 ) {
-   return used1 + used2;
-}
-
-script 1 open {
-   Print( i: sum( 100, 0, 200 ) ); // Output: 300
-}
-```
 
 ---
 

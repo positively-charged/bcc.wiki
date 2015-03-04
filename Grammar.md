@@ -443,7 +443,8 @@ __Note:__ Some rules might describe a feature that isn't implemented yet.
    <i>format-argument-list</i> <b>,</b> <i>format-cast</i> <b>:</b> <i>expression</i>
 
 <i>format-cast:</i>
-   [abcdfiklnsx]
+   // Valid value: [abcdfiklnsx]
+   <i>identifier</i>
 
 <i>identifier:</i>
    [a-zA-Z_][a-zA-Z0-9_]*

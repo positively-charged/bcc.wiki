@@ -7,7 +7,7 @@
   * [Structures](https://github.com/wormt/bcc/wiki/Declarations#structures)
   * [Scope](https://github.com/wormt/bcc/wiki/Declarations#scope)
 * [Expressions](https://github.com/wormt/bcc/wiki/Expressions)
-  * [Logical AND/OR](https://github.com/wormt/bcc/wiki/Logical-AND-and-OR-Operators)
+  * [Logical AND/OR](https://github.com/wormt/bcc/wiki/Expressions#logical-andor)
 * [Statements](https://github.com/wormt/bcc/wiki/Statements)
   * [`goto`](https://github.com/wormt/bcc/wiki/Statements#goto)
   * [`import`](https://github.com/wormt/bcc/wiki/Statements#import)

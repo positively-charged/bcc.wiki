@@ -35,6 +35,21 @@ str names[] = {
 };
 ```
 
+--
+
+An object outside of a script (or function) can be used before it is declared; the location of the object within the source file doesn't matter. In this example, a variable, a constant, and a function are used before they appear:
+
+```
+script 1 open {
+   v = c;
+   f(); // Output: 123
+}
+
+int v = 0;
+enum c = 123;
+void f() { Print( i: v ); }
+```
+
 ## Enumerations
 
 An <code>enum</code> is used to create a group of constants.

@@ -1,3 +1,5 @@
+__Note:__ Some rules might describe a feature that isn't implemented yet.
+
 <pre>
 <i>library:</i>
    <i>region-body</i>
@@ -323,6 +325,186 @@
 <i>inline-assembly-argument-list:</i>
    <i>expression</i>
    <i>inline-assembly-argument-list</i> <b>,</b> <i>expression</i>
+
+<i>expression:</i>
+   <i>assignment</i>
+
+<i>expression-list:</i>
+   <i>expression</i>
+   <i>expression-list</i> <b>,</b> <i>expression</i>
+
+<i>assignment:</i>
+   <i>conditional</i>
+   <i>conditional</i> <b>=</b>   <i>assignment</i>
+   <i>conditional</i> <b>+=</b>  <i>assignment</i>
+   <i>conditional</i> <b>-=</b>  <i>assignment</i>
+   <i>conditional</i> <b>*=</b>  <i>assignment</i>
+   <i>conditional</i> <b>/=</b>  <i>assignment</i>
+   <i>conditional</i> <b>%=</b>  <i>assignment</i>
+   <i>conditional</i> <b>&lt;&lt;=</b> <i>assignment</i>
+   <i>conditional</i> <b>&gt;&gt;=</b> <i>assignment</i>
+   <i>conditional</i> <b>&=</b>  <i>assignment</i>
+   <i>conditional</i> <b>^=</b>  <i>assignment</i>
+   <i>conditional</i> <b>|=</b>  <i>assignment</i>
+
+<i>conditional:</i>
+   <i>logical-or</i>
+   <i>logical-or</i> <b>?</b> <i>expression</i> <b>:</b> <i>conditional</i>
+   <i>logical-or</i> <b>? :</b> <i>conditional</i>
+
+<i>logical-or:</i>
+   <i>logical-and</i>
+   <i>logical-or</i> <b>||</b> <i>logical-and</i>
+
+<i>logical-and:</i>
+   <i>bitwise-or</i>
+   <i>logical-and</i> <b>&&</b> <i>bitwise-or</i>
+
+<i>bitwise-or:</i>
+   <i>bitwise-xor</i>
+   <i>bitwise-or</i> <b>|</b> <i>bitwise-xor</i>
+
+<i>bitwise-xor:</i>
+   <i>bitwise-and</i>
+   <i>bitwise-xor</i> <b>^</b> <i>bitwise-and</i>
+
+<i>bitwise-and:</i>
+   <i>equality</i>
+   <i>bitwise-and</i> <b>&</b> <i>equality</i>
+
+<i>equality:</i>
+   <i>less-than</i>
+   <i>equality</i> <b>==</b> <i>less-than</i>
+   <i>equality</i> <b>!=</b> <i>less-than</i>
+
+<i>less-than:</i>
+   <i>bitwise-shift</i>
+   <i>less-than</i> <b>&lt;</b>  <i>bitwise-shift</i>
+   <i>less-than</i> <b>&lt;=</b> <i>bitwise-shift</i>
+   <i>less-than</i> <b>&gt;</b>  <i>bitwise-shift</i>
+   <i>less-than</i> <b>&gt;=</b> <i>bitwise-shift</i>
+ 
+<i>bitwise-shift:</i>
+   <i>addition</i>
+   <i>bitwise-shift</i> <b>&lt;&lt;</b> <i>addition</i>
+   <i>bitwise-shift</i> <b>&gt;&gt;</b> <i>addition</i>
+
+<i>addition:</i>
+   <i>multiplication</i>
+   <i>addition</i> <b>+</b> <i>multiplication</i>
+   <i>addition</i> <b>-</b> <i>multiplication</i>
+
+<i>multiplication:</i>
+   <i>prefix</i>
+   <i>multiplication</i> <b>*</b> <i>prefix</i>
+   <i>multiplication</i> <b>/</b> <i>prefix</i>
+   <i>multiplication</i> <b>%</b> <i>prefix</i>
+
+<i>prefix:</i>
+   <i>suffix</i>
+   <b>++</b> <i>prefix</i>
+   <b>--</b> <i>prefix</i>
+   <b>-</b>  <i>prefix</i>
+   <b>!</b>  <i>prefix</i>
+   <b>~</b>  <i>prefix</i>
+   <b>*</b>  <i>prefix</i>
+   <b>&</b>  <i>prefix</i>
+
+<i>suffix:</i>
+   <i>primary</i>
+   <i>suffix</i> <b>++</b>
+   <i>suffix</i> <b>--</b>
+   <i>suffix</i> <b>[</b> <i>expression</i> <b>]</b>
+   <i>suffix</i> <b>( )</b>
+   <i>suffix</i> <b>(</b> <i>expression-list</i> <b>)</b>
+   <i>suffix</i> <b>(</b> <i>format-argument-list</i> <b>)</b>
+   <i>suffix</i> <b>(</b> <i>format-argument-list</i> <b>;</b> <i>expression-list</i> <b>)</b>
+   <i>suffix</i> <b>( { } )</b>
+   <i>suffix</i> <b>( { } ;</b> <i>expression-list</i> <b>)</b>
+   <i>suffix</i> <b>.</b>  <i>identifier</i>
+   <i>suffix</i> <b>-></b> <i>identifier</i>
+   <i>suffix</i> <b>::</b> <i>identifier</i>
+
+<i>primary:</i>
+   <i>number</i>
+   <i>fractional-number</i>
+   <i>string</i>
+   <i>character</i>
+   <i>identifier</i>
+   <b>(</b> <i>expression</i> <b>)</b>
+   <b>region</b>
+   <b>upmost</b>
+   <b>true</b>
+   <b>false</b>
+   <b>meta</b>
+
+<i>format-argument-list:</i>
+   <i>format-cast</i> <b>:</b> <i>expression</i>
+   <i>format-argument-list</i> <b>,</b> <i>format-cast</i> <b>:</b> <i>expression</i>
+
+<i>format-cast:</i>
+   [abcdfiklnsx]
+
+<i>identifier:</i>
+   [a-zA-Z_][a-zA-Z0-9_]*
+
+<i>number:</i>
+   <i>decimal-number</i>
+   <i>octal-number</i>
+   <i>hexadecimal-number</i>
+   <i>binary-number</i>
+
+<i>decimal-number:</i>
+   0|([1-9][0-9_]*)
+
+<i>octal-number:</i>
+   0[0-7_]+
+
+<i>hexadecimal-number:</i>
+   0[xX][0-9a-fA-F_]*
+
+<i>binary-number:</i>
+   0[bB][01_]*
+
+<i>fractional-number:</i>
+   <i>decimal-number</i> <b>.</b> <i>decimal-number</i>
+
+<i>string:</i>
+   ("<i>string-body</i>")+
+
+<i>string-body:</i>
+   (<i>string-escape-sequence</i>|[^<i>string-escape-sequence</i>"])*
+
+<i>string-escape-sequence:</i>
+   \n
+   \t
+   \\
+   \"
+   \[0-7]([0-7]([0-7])?)?
+   \[xX][0-9a-fA-F][0-9a-fA-F]?
+   \c(<i>color-code</i>)
+
+<i>color-code:</i>
+   [a-v]
+   -
+   +
+   *
+   !
+
+<i>character:</i>
+   '(<i>character-escape-sequence</i>)'
+   '[^<i>character-escape-sequence</i>']'
+
+<i>character-escape-sequence:</i>
+   \n
+   \t
+   \\
+   \'
+   \[0-7]([0-7]([0-7])?)?
+   \[xX][0-9a-fA-F][0-9a-fA-F]?
+
+<i>(empty):</i>
+   // The rule is optional.
 </pre>
 
 ## Keywords

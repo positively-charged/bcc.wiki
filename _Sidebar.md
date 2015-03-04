@@ -16,4 +16,4 @@
   * [Optional Parameters](https://github.com/wormt/bcc/wiki/Functions#optional-parameters)
   * [Formatting the Message](https://github.com/wormt/bcc/wiki/Functions#message-formatting)
   * [Printing a Subarray](https://github.com/wormt/bcc/wiki/Functions#printing-section-of-an-array)
-* [Regions](https://github.com/wormt/bcc/wiki/region)
+* [Regions](https://github.com/wormt/bcc/wiki/Regions)

@@ -587,3 +587,34 @@ The following identifiers are no longer reserved and can be used as names for yo
 1. `strcpy`
 1. `strparam`
 1. `wadauthor`
+
+## Other
+
+It is not necessary to `#include "zcommon.acs"` in order to use the boolean literals. The boolean literals `true` and `false` are now keywords. `true` is the value 1, and `false` is the value 0.
+
+--
+
+The following directives are not supported: `#wadauthor` and `#nowadauthor`
+
+--
+
+When multiple strings appear next to each other, they are combined into one. This can be used to break up a long string into smaller parts, making it easier to see the whole string.
+
+```
+script 1 open {
+   Print( s: "Hello, " "World" "!" ); // Output: Hello, World!
+}
+```
+
+--
+
+A line of code can be broken up into multiple lines. To break up a line, position your cursor somewhere in the line, type in a backslash character, then press Enter. Make sure no other characters follow the backslash.
+
+```
+script 1 open {
+   str reallyniceintro = "Hello, World!";
+   Print( s: really\
+nice\
+intro );
+}
+```

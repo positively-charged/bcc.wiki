@@ -161,3 +161,82 @@ script 1 open {
 <h5>Technical</h5>
 
 This feature uses a special instruction. At this time, Zandronum does not support this instruction so existing instructions need to be used to emulate this feature. This means your object file will be bigger and the number of instructions executed will be larger.
+
+## Nested Functions
+
+A function can be declared inside a script or inside another function. Such a function is called a <em>nested function</em>. A nested function is accessible from where it's first declared, to the end of the block statement containing the nested function.
+
+```
+script 1 open {
+   function void greet() {
+      Print( s: "Hello, World!" );
+   }
+   greet();
+}
+```
+
+--
+
+There is no limit on how deep functions can be nested.
+
+```
+script 1 open {
+   function void f1() {
+      Print( s: "f1()" );
+      function void f2() {
+         Print( s: "f2()" );
+         function void f3() {
+            Print( s: "f3()" );
+         }
+         f3();
+      }
+      f2();
+   }
+   f1();
+}
+```
+
+--
+
+A nested function can access the local variables located outside of it, but only those that appear before the function, not the ones after the function.
+
+```
+script 1 open {
+   str msg = "";
+   function void show_msg() {
+      Print( s: msg );
+   }
+   msg = "Hello, World";
+   show_msg();
+   msg = "Goodbye, World!";
+   show_msg();
+}
+```
+
+--
+
+Rules that apply to non-nested functions also apply to nested functions:
+
+* Returning a value is possible.
+* Default parameters are supported.
+* Calling latent functions like `Delay()` inside the function is not allowed.
+* Recursive calls can be made. Be careful not to have too many recursive calls. If the game runs out of space to store the call information, the game will not show an error message, and will crash!
+
+```
+script 1 open {
+   // Nested function with a recursive call.
+   function void eat( int apples ) {
+      if ( apples > 0 ) {
+         --apples;
+         Print( s: "Apples left to eat: ", i: apples );
+         eat( apples );
+      }
+   }
+   // Nested function with a default parameter, and that returns a value. 
+   function int buy_apples( int amount = 10 ) {
+      return amount;
+   }
+   eat( buy_apples() );
+   eat( buy_apples( 20 ) );
+}
+```

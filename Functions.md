@@ -218,7 +218,7 @@ script 1 open {
 Rules that apply to non-nested functions also apply to nested functions:
 
 * Returning a value is possible.
-* Default parameters are supported.
+* Optional parameters are supported.
 * Calling latent functions like `Delay()` inside the function is not allowed.
 * Recursive calls can be made. Be careful not to have too many recursive calls. If the game runs out of space to store the call information, the game will not show an error message, and will crash!
 
@@ -232,7 +232,7 @@ script 1 open {
          eat( apples );
       }
    }
-   // Nested function with a default parameter, and that returns a value. 
+   // Nested function with an optional parameter, and that returns a value.
    function int buy_apples( int amount = 10 ) {
       return amount;
    }

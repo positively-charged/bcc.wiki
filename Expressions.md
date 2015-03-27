@@ -71,3 +71,31 @@ get_1() || get_0() == 1
 Notice in the first expression, when the left side is 0, get_1() is not called. Similarly, in the final expression, when the left side of the expression is 1, get_0() is not called.
 
 In simpler words: In the following discussion, _false_ is the value 0 and _true_ is any other value. When using the logical AND operator, you'll get 1 only if both sides are true. If the left side is false, the right side is skipped because the condition to get 1 won't be met. When using the logical OR operator, you'll get 1 as long as one of the sides is true. If the left side is true, there is no need to evaluate the right side, because the condition is already met.
+
+## Conditional Operator
+
+##### Syntax
+<pre>
+<i>left-operand</i> <b>?</b> <i>middle-operand</i> <b>:</b> <i>right-operand</i>
+<i>left-operand</i> <b>?:</b> <i>right-operand</i>
+</pre>
+
+When using the first form of the conditional operator, the left operand is evaluated first. If the result is non-zero, then the middle operand is evaluated and returned. Otherwise, the right operand is evaluated and returned.
+
+```
+script 1 open {
+   Print( s: 1 ? "True!" : "False!" ); // Output: True! 
+   Print( s: 0 ? "True!" : "False!" ); // Output: False!
+}
+```
+
+The middle operand of the conditional operator is optional. In this second form, the left operand is evaluated first. If the result is non-zero, it is returned. Otherwise, the right operand is evaluated and returned.
+
+```
+script 1 open {
+   Print( i: 123 ?: 321 ); // Output: 123
+   Print( i: 0 ?: 321 );   // Output: 321
+}
+```
+
+__Note:__ At this time, the left operand cannot be of `str` type.

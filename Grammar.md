@@ -431,6 +431,7 @@ __Note:__ Some rules might describe a feature that isn't implemented yet.
    <i>string</i>
    <i>character</i>
    <i>identifier</i>
+   <i>strcpy</i>
    <b>(</b> <i>expression</i> <b>)</b>
    <b>region</b>
    <b>upmost</b>
@@ -445,6 +446,10 @@ __Note:__ Some rules might describe a feature that isn't implemented yet.
 <i>format-cast:</i>
    // Valid value: [abcdfiklnsx]
    <i>identifier</i>
+
+<i>strcpy:</i>
+   <b>strcpy ( a:</b> <i>expression</i> <b>,</b> <i>expression</i> <b>,</b> <i>expression</i> <b>)</b>
+   <b>strcpy ( a:</b> <i>expression</i> <b>,</b> <i>expression</i> <b>)</b>
 
 <i>identifier:</i>
    [a-zA-Z_][a-zA-Z0-9_]*

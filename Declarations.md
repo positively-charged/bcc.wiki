@@ -148,10 +148,6 @@ In the example above, we use the dot operator to access the <code>id</code> memb
 
 --
 
-<p style="background-color: #FCC; padding: 8px;">
-<strong>Note:</strong> At this time, it is not possible to initialize the string members of a variable of a structure type. You will need to manually assign values to these members.
-</p>
-
 To initialize a variable of a structure type, the brace initializer is used. The first value in the initializer will be the starting value of the first member, the second value will be the starting value of the second member, and so on.
 
 ```

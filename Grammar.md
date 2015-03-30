@@ -552,6 +552,7 @@ Certain identifiers are reserved by the language and are used in specific ways. 
 1. `script`
 1. `static`
 1. `str`
+1. `strcpy`
 1. `struct`
 1. `suspend`
 1. `switch`

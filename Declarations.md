@@ -9,6 +9,21 @@ void add_kill() {
 
 --
 
+`length()` returns the dimension length of the array.
+
+```
+int a[ 10 ];
+int b[ 20 ][ 30 ];
+
+script 1 open {
+   Print( d: a.length() );      // Output: 10
+   Print( d: b.length() );      // Output: 20
+   Print( d: b[ 0 ].length() ); // Output: 30
+}
+```
+
+--
+
 You can specify the size of a dimension of world and global arrays. World and global arrays can be multidimensional.
 
 ```

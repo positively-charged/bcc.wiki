@@ -1,0 +1,42 @@
+## Command-Line Options
+
+{|
+!Option
+!Description
+|-
+| -acc-err-file
+| On error, create an error file like one created by the acc compiler.
+|-
+| -acc-stats
+| Show compilation statistics like those shown by the acc compiler
+|-
+| -h
+| Show help information
+|-
+| -i <i>directory</i>
+|rowspan="2"|  Add a directory to search in for files
+|-
+| -I <i>directory</i>
+|-
+| -one-column
+| Start column position at 1. Default is 0
+|-
+| -tab-size <i>size</i>
+| Select the size of the tab character
+|-
+| -no-assert
+| Do not include asserts in object file. (asserts will not be executed at run-time.)
+|-
+| -E
+| Do preprocessing only
+|-
+| -D <i>name</i>
+| Create a macro with the specified name. The macro will have a value of 1
+|-
+| -x <i>language</i>
+| Specify the language of the source file. The language must be one of the following:
+* <code>acs</code> (default)
+* <code>acs95</code>
+* <code>bcs</code>
+|-
+|}

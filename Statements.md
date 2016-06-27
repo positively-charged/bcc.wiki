@@ -17,3 +17,24 @@ script 1 open {
    // top
 }
 ```
+
+## assert
+
+<h5>Syntax</h5>
+<pre>
+assert ( <i>expression</i><b>[</b>, <i>message</i><b>]</b> );
+static assert ( <i>expression</i><b>[</b>, <i>message</i><b>]</b> );
+</pre>
+
+<h5>Description</h5>
+The `assert` statement evaluates an expression. If the result is `false`, the current script is terminated and an error message is printed. If a message is not specified, a default message will be used.
+
+```
+script "test" open {
+   assert ( 1 );
+   assert ( 0, "error" ); // Script will terminate here and "error" will be
+                          // used as the message.
+}
+```
+
+`static assert` works like `assert`, but it gets executed at compile-time. If the expression evaluates to `false`, the compiler aborts the current compilation and prints an error message.

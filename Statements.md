@@ -17,7 +17,3 @@ script 1 open {
    // top
 }
 ```
-
-## import
-
-Yet to be done.

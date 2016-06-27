@@ -68,6 +68,21 @@ script "test" open {
 
 --
 
+An array can be initialized with a string. Each character of the string, including the NUL character, initializes an element of the array. If the dimension length is omitted, the dimension length will be the length of the string, plus 1 for the NUL character. The array must be one-dimensional and have either `int` or `raw` element type.
+
+```
+int letters[] = "abc";
+
+script 1 open {
+   Print( d: letters.length() ); // Output: 4 (Includes NUL character)
+   Print( c: letters[ 0 ] );     // Output: a
+   Print( c: letters[ 1 ] );     // Output: b
+   Print( c: letters[ 2 ] );     // Output: c
+}
+```
+
+--
+
 An object outside of a script (or function) can be used before it is declared; the location of the object within the source file doesn't matter. In this example, a variable, a constant, and a function are used before they appear:
 
 ```

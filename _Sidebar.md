@@ -20,4 +20,3 @@
   * [Formatting the Message](https://github.com/wormt/bcc/wiki/Functions#message-formatting)
   * [Printing a Subarray](https://github.com/wormt/bcc/wiki/Functions#printing-section-of-an-array)
   * [Nested Functions](https://github.com/wormt/bcc/wiki/Functions#nested-functions)
-* [Regions](https://github.com/wormt/bcc/wiki/Regions)

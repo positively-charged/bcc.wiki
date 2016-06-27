@@ -1,10 +1,8 @@
 * [Home](https://github.com/wormt/bcc/wiki)
-
-##### Compiler
-
 * [Command-Line Options](https://github.com/wormt/bcc/wiki/CommandLineOptions)
+* [Credits](https://github.com/wormt/bcc/wiki/Credits)
 
-##### Language
+##### BCS
 * [Grammar](https://github.com/wormt/bcc/wiki/Grammar)
 * [Declarations](https://github.com/wormt/bcc/wiki/Declarations)
   * [Enumerations](https://github.com/wormt/bcc/wiki/Declarations#enumerations)

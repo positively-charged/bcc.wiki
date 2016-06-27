@@ -22,10 +22,10 @@ script 1 open {
 
 --
 
-When creating an array, the size of the _first dimension_ can be omitted. The size will be determined based on the number of values found in the initialization part. So if the array is initialized with 5 values, the size of the dimension will be 5.
+When declaring an array, the length of a dimension can be omitted. The dimension length will be the number of values in the brace initializer. So if an array is initialized with 5 values, the length of the dimension is 5.
 
 ```
-// The size of this array is 5, because it is initialized with 5 strings.
+// Same as: str names[ 5 ];
 str names[] = {
    "Positron",
    "Hypnotoad",
@@ -33,6 +33,22 @@ str names[] = {
    "Frank",
    ""
 };
+```
+
+The dimension length can also be omitted for multi-dimensional arrays. The brace initializer with the most values determines the length of the dimension.
+
+```
+// Same as: int numbers[ 3 ][ 4 ];
+int numbers[][] = {
+   { 1, 2, 3 },
+   { 4, 5, 6, 7 },
+   { 8, 9 }
+};
+
+script "test" open {
+   Print( d: numbers.length() );      // Output: 3
+   Print( d: numbers[ 0 ].length() ); // Output: 4
+}
 ```
 
 --

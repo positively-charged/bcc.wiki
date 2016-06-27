@@ -24,6 +24,17 @@ script 1 open {
 }
 ```
 
+--
+
+The `[]` operator can be used on a string. It returns the specified character of the string. It is just syntactic sugar for the `GetChar()` function.
+
+```
+script "test" open {
+   Print( c: "abc"[ 0 ] ); // Output: a
+   Print( c: "abc"[ 2 ] ); // Output: c
+}
+```
+
 ## Logical AND/OR
 
 __Note:__ This section needs redoing.

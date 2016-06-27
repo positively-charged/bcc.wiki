@@ -11,7 +11,7 @@
   * [Conditional Operator](https://github.com/wormt/bcc/wiki/Expressions#conditional-operator)
 * [Statements](https://github.com/wormt/bcc/wiki/Statements)
   * [`goto`](https://github.com/wormt/bcc/wiki/Statements#goto)
-  * [`import`](https://github.com/wormt/bcc/wiki/Statements#import)
+  * [`assert`](https://github.com/wormt/bcc/wiki/Statements#assert)
 * [Scripts](https://github.com/wormt/bcc/wiki/Scripts)
 * [Functions](https://github.com/wormt/bcc/wiki/Functions)
   * [Optional Parameters](https://github.com/wormt/bcc/wiki/Functions#optional-parameters)

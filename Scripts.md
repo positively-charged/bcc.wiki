@@ -1,5 +1,3 @@
-# Scripts
-
 When a script has no parameters, the `void` keyword is not necessary. The
 parentheses are not required either:
 
@@ -37,8 +35,8 @@ In a script, the magic identifier, `__SCRIPT__`, is a string literal that
 contains either the name or number of the current script:
 
 ```
-script 1 open {
-   Print( s: __SCRIPT__ ); // Output: 1
+script 123 open {
+   Print( s: __SCRIPT__ ); // Output: 123
 }
 
 script "abc" open {

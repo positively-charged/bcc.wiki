@@ -1,5 +1,4 @@
 * [Home](https://github.com/wormt/bcc/wiki)
-* [Command-Line Options](https://github.com/wormt/bcc/wiki/CommandLineOptions)
 * [Credits](https://github.com/wormt/bcc/wiki/Credits)
 
 ##### BCS
@@ -21,3 +20,6 @@
   * [Formatting the Message](https://github.com/wormt/bcc/wiki/Functions#message-formatting)
   * [Printing a Subarray](https://github.com/wormt/bcc/wiki/Functions#printing-section-of-an-array)
   * [Nested Functions](https://github.com/wormt/bcc/wiki/Functions#nested-functions)
+
+##### BCC
+* [Command-Line Options](https://github.com/wormt/bcc/wiki/CommandLineOptions)

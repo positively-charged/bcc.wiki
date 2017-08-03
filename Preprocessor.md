@@ -26,7 +26,7 @@ script "Main" open {
 
 <h4>Line concatenation</h4>
 
-A line of code can be broken up into multiple lines. To break up a line, position your cursor somewhere in the line, type in a backslash character, then press Enter. Make sure no other characters follow the backslash.
+A line of code can be broken up into multiple lines. To break up a line, position your cursor somewhere on the line, type in a backslash character, then press Enter. Make sure no other characters follow the backslash, not even whitespace characters like tabs and spaces.
 
 ```
 script "Main" open {

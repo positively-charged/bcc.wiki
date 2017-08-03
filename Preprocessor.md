@@ -23,3 +23,37 @@ script "Main" open {
       "combined into a single string by the compiler. Awesome!" );
 }
 ```
+
+<h4>Line concatenation</h4>
+
+A line of code can be broken up into multiple lines. To break up a line, position your cursor somewhere in the line, type in a backslash character, then press Enter. Make sure no other characters follow the backslash.
+
+```
+script "Main" open {
+   str reallyniceintro = "Hello, World!";
+   Print( s: really\
+nice\
+intro );
+}
+```
+
+Line concatenation is useful for breaking up a long macro into multiple shorter lines:
+
+```
+#if 1
+
+// Macro on one line.
+#define LOOP( code, times ) for ( int i = 0; i < ( times ); ++i ) { code; }
+
+// The same macro, but spread over multiple lines.
+#define LOOP( code, times ) \
+   for ( int i = 0; i < ( times ); ++i ) { \
+      code; \
+   }
+
+#endif
+
+script "Main" open {
+   LOOP( Print( s: "Hello, World" ), 10 );
+}
+```

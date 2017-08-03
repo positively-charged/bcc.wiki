@@ -6,6 +6,7 @@
 * [Grammar](https://github.com/wormt/bcc/wiki/Grammar)
 * [Libraries](https://github.com/wormt/bcc/wiki/Libraries)
 * [Preprocessor](https://github.com/wormt/bcc/wiki/Preprocessor)
+* [Namespaces](https://github.com/wormt/bcc/wiki/Namespaces)
 * [Declarations](https://github.com/wormt/bcc/wiki/Declarations)
   * [Enumerations](https://github.com/wormt/bcc/wiki/Declarations#enumerations)
   * [Structures](https://github.com/wormt/bcc/wiki/Declarations#structures)

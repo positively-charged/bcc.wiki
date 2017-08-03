@@ -11,8 +11,6 @@
 * [References](https://github.com/wormt/bcc/wiki/References)
 * [Types](https://github.com/wormt/bcc/wiki/Types)
 * [Expressions](https://github.com/wormt/bcc/wiki/Expressions)
-  * [Logical AND/OR](https://github.com/wormt/bcc/wiki/Expressions#logical-andor)
-  * [Conditional Operator](https://github.com/wormt/bcc/wiki/Expressions#conditional-operator)
 * [Statements](https://github.com/wormt/bcc/wiki/Statements)
   * [`goto`](https://github.com/wormt/bcc/wiki/Statements#goto)
   * [`assert`](https://github.com/wormt/bcc/wiki/Statements#assert)

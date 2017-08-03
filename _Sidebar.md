@@ -4,6 +4,7 @@
 
 ##### BCS
 * [Grammar](https://github.com/wormt/bcc/wiki/Grammar)
+* [Libraries](https://github.com/wormt/bcc/wiki/Libraries)
 * [Declarations](https://github.com/wormt/bcc/wiki/Declarations)
   * [Enumerations](https://github.com/wormt/bcc/wiki/Declarations#enumerations)
   * [Structures](https://github.com/wormt/bcc/wiki/Declarations#structures)

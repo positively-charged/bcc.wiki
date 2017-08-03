@@ -1,46 +1,22 @@
-World and global variables can be declared inside a script, a function, or any other block statement.
+A namespace object does not need to be declared before it can be used. In the following example, a variable, a constant, and a function are used before they are declared:
 
 ```
-void add_kill() {
-   global int 1:kills;
-   ++kills;
+script "Main" open {
+   v = C;
+   F(); // Output: 123
 }
+
+int v;
+enum { C = 123 };
+void F() { Print( d: v ); }
 ```
 
---
+---
 
-`length()` returns the dimension length of the array.
-
-```
-int a[ 10 ];
-int b[ 20 ][ 30 ];
-
-script 1 open {
-   Print( d: a.length() );      // Output: 10
-   Print( d: b.length() );      // Output: 20
-   Print( d: b[ 0 ].length() ); // Output: 30
-}
-```
-
---
-
-You can specify the size of a dimension of world and global arrays. World and global arrays can be multidimensional.
+When declaring an array, the length of _any_ dimension can be omitted. The length will be determined based on the number of values found in the brace initializer. So if the array is initialized with 5 values, the length of the dimension will be 5:
 
 ```
-script 1 open {
-   global int 1:array[ 10 ];
-   global int 2:multi_array[ 10 ][ 20 ];
-   array[ 0 ] = 123;
-   multi_array[ 0 ][ 1 ] = 321;
-}
-```
-
---
-
-When declaring an array, the length of a dimension can be omitted. The dimension length will be the number of values in the brace initializer. So if an array is initialized with 5 values, the length of the dimension is 5.
-
-```
-// Same as: str names[ 5 ];
+// This array is initialized with 5 strings, so the length of the array is 5.
 str names[] = {
    "Positron",
    "Hypnotoad",
@@ -50,227 +26,277 @@ str names[] = {
 };
 ```
 
-The dimension length can also be omitted for multi-dimensional arrays. The brace initializer with the most values determines the length of the dimension.
+For multidimensional arrays, the nested brace initializer with the most values will determine the length of the dimension:
 
 ```
-// Same as: int numbers[ 3 ][ 4 ];
-int numbers[][] = {
-   { 1, 2, 3 },
-   { 4, 5, 6, 7 },
-   { 8, 9 }
+// The outmost brace initializer contains three values, the inner brace
+// initializers, so the length of the first dimension will be 3. Of the three
+// inner brace initializers, the second brace initializer contains the most
+// values, so the length of the second dimension will be 4.
+int years[][] = {
+   { 1989 },
+   { 1992, 1993, 1994, 1996 },
+   { 2008, 2009 }
 };
+```
 
-script "test" open {
-   Print( d: numbers.length() );      // Output: 3
-   Print( d: numbers[ 0 ].length() ); // Output: 4
+---
+
+An array can be initialized with a string. Each character of the string, including the NUL character, initializes an element of the array. If the dimension length is omitted, the dimension length will be the length of the string, plus 1 for the NUL character. The array must be one-dimensional and have either `int` or `raw` element type:
+
+```
+int letters[] = "abc"; // Same as: int letters[] = { 'a', 'b', 'c', '\0' };
+```
+
+---
+
+World and global variables can be declared inside a script (or a function). It is the same thing as declaring the variable outside the script, except that the name of the variable will not be visible to code outside the script.
+
+```
+script "DeathCounter" death {
+   global int 1:deaths;
+   ++deaths;
 }
 ```
 
---
+---
 
-An array can be initialized with a string. Each character of the string, including the NUL character, initializes an element of the array. If the dimension length is omitted, the dimension length will be the length of the string, plus 1 for the NUL character. The array must be one-dimensional and have either `int` or `raw` element type.
+You can specify the length of world and global arrays. World and global arrays can be multidimensional.
 
 ```
-int letters[] = "abc";
-
-script 1 open {
-   Print( d: letters.length() ); // Output: 4 (Includes NUL character)
-   Print( c: letters[ 0 ] );     // Output: a
-   Print( c: letters[ 1 ] );     // Output: b
-   Print( c: letters[ 2 ] );     // Output: c
+script "Main" open {
+   global int 1:array[ 10 ];
+   global int 2:multiArray[ 10 ][ 20 ];
+   array[ 0 ] = 123;
+   multiArray[ 0 ][ 1 ] = 321;
 }
 ```
 
---
+---
 
-An object outside of a script (or function) can be used before it is declared; the location of the object within the source file doesn't matter. In this example, a variable, a constant, and a function are used before they appear:
+Enumerations, structures, and type aliases can be nested inside scripts or functions.
+
+<h4>Block scoping</h4>
+
+A local scope is created by the block statement, statements that support a variable declaration as a condition, and the initialization part of the `for` and `foreach` loops. To put your objects in local scope, prefix the declarations with the `let` keyword: 
 
 ```
-script 1 open {
-   v = c;
-   f(); // Output: 123
+script "Main" open {
+   let int var = 123;
+   {
+      // This `var` hides the outer `var` and will not be visible after the
+      // closing brace of the block statement:
+      let int var = 321;
+      Print( d: var ); // Output: 321
+   }
+   Print( d: var ); // Output: 123
+}
+```
+
+In a namespace block qualified with `blockscoping`, the `let` keyword is implied, so you get block scoping by default:
+
+```
+// In a namespace block, the `let` keyword is not necessary.
+blockscoping namespace {
+
+script "Main" open {
+   int var = 123;
+   {
+      // This `var` hides the outer `var` and will not be visible after the
+      // closing brace of the block statement:
+      int var = 321;
+      Print( d: var ); // Output: 321
+   }
+   Print( d: var ); // Output: 123
 }
 
-int v = 0;
-enum c = 123;
-void f() { Print( i: v ); }
+}
 ```
 
-## Enumerations
+<h4>Type deduction</h4>
 
-An <code>enum</code> is used to create a group of constants.
+When the variable type is `auto`, the compiler will deduce the type of the variable from its initializer. The variable type will be whatever the type of the initializer is. For example, if the variable is initialized with an integer such as 123, the type of the variable will be `int`; or if the variable is initialized with a string, the type of the variable will be `str`:
+
+```
+typeaware namespace {
+
+script "Main" open {
+   auto number = 123;    // Same as: int number = 123;
+   auto string = "abc";  // Same as: str string = "abc";
+   static fixed array[] = { 1.0, 2.0, 3.0 };
+   auto r = array;       // Same as: fixed[]& r = array;
+   auto f = array[ 0 ];  // Same as: fixed d = array[ 0 ];
+}
+
+}
+```
+
+When an enumerator is the initializer, the base type of the enumeration will be selected as the variable type. If you want the enumeration itself to be the variable type, use `auto enum`:
+
+```
+typeaware namespace {
+
+script "Main" open {
+   enum FruitT { APPLE, ORANGE, PEAR };
+   auto f1 = ORANGE;     // Same as: int f1 = ORAGE;
+   auto enum f2 = PEAR;  // Same as: FruitT f2 = PEAR;
+}
+
+}
+```
+
+Type deduction is only supported for local variables.
+
+<h4>Type aliases</h4>
+
+A type alias is a name that refers to some type information. A type alias can be used as a type for variables, structure members, function parameters, or whatever else that can have a type. The variable, or whatever the object, will get all of the type information referenced by the type alias.
+
+A type alias declaration starts with the `typedef` keyword and continues like a variable declaration. The variable name becomes the name of the type alias, and the type of the variable, including array dimensions, becomes the type information to be referenced by the type alias:
+
+```
+// Declare some type aliases.
+typedef int NumberT;
+typedef str Str10_T[ 10 ];
+
+// Declare some variables and use the type aliases.
+NumberT number; // Same as: int number;
+Str10_T stringArray; // Same as: str stringArray[ 10 ];
+```
+
+A declaration for a function alias starts with the `typedef` keyword and continues like a function declaration, except that the function body is not specified. You cannot declare variables of a function type, but you can declare variables of reference-to-function type:
+
+```
+// Declare some function aliases.
+typedef void PlainFuncT();
+typedef str StrFuncIntIntT( IntT, IntT );
+
+// Declare some variables and use the type aliases.
+PlainFuncT? func; // Same as: void function()? func;
+StrFuncIntIntT? func2; // Same as: str function( int, int )? func2;
+```
+
+<h5>Type names</h5>
+
+The name of a type alias is called a <em>type name</em>. Type names must end with a lowercase letter, an underscore, or nothing at all, followed by a capital T. Some valid type names: <code>Numbe<b>rT</b></code>, <code>Str10<b>_T</b></code>, <code><b>T</b></code>.
+
+<h3>Enumerations</h3>
+
+An enumeration is a group of related constants, called enumerators. The first enumerator has a value of 0, the next constant has a value of 1, and so on. The value increases by 1:
 
 ```
 enum {
-   CONSTANT_A, // 0
-   CONSTANT_B, // 1
-   CONSTANT_C  // 2
+   FRUIT_APPLE,  // 0
+   FRUIT_ORANGE, // 1
+   FRUIT_PEAR    // 2
 };
 ```
 
-The first constant has a value of 0, the next constant has a value of 1, and so on. The value increases by 1.
+---
+
+The value of an enumerator can be set explicitly. The next value will increase starting from the new value:
 
 ```
 enum {
-   CONSTANT_A,      // 0
-   CONSTANT_B = 10, // 10
-   CONSTANT_C       // 11
+   FRUIT_APPLE,       // 0
+   FRUIT_ORANGE = 10, // 10
+   FRUIT_PEAR         // 11
 };
 ```
 
-The value of a constant can be changed. The next value will increase starting from the new value.
+---
+
+An enumeration has a base type. The value of every enumerator will be of the base type. By default, `int` is the base type, but you can change it. If `int` is not the base type, then you must explicitly set the value of every enumerator:
 
 ```
-enum CONSTANT_LONESOME = 123;
-```
+typeaware namespace {
 
-A single constant can also be created. This is similar to using <code>#define</code>.
-
-<h5>Other Details</h5>
-
-The last constant can have a comma after it. This is a convenience feature.
-
-```
-enum {
-   CONSTANT_A,
-   CONSTANT_B,
-   CONSTANT_C, // Comma here is allowed.
+enum : str {
+   FRUIT_APPLE = "Apple",
+   FRUIT_ORANGE = "Orange",
+   FRUIT_PEAR = "Pear"
 };
-```
 
-An <code>enum</code> can appear in a script. The constants are only visible inside the script. An <code>enum</code> can also appear in a function, and in other block statements.
-
-```
-script 1 open {
-   enum { CONSTANT_A, CONSTANT_B, CONSTANT_C };
-   enum CONSTANT_LONESOME = 123;
-   // Constants can be used here...
+script "Main" open {
+   // Output: AppleOrangePear
+   Print( s: FRUIT_APPLE + FRUIT_ORANGE + FRUIT_PEAR );
 }
 
-// ...but not here.
+}
 ```
 
-## Structures
+---
 
-A structure is a group of data. It has a name and a list of members. The members are the actual data. In code, the <code>struct</code> keyword is used to represent a structure:
+Enumerations can be named and then used as a variable type. The only thing special about enumeration variables is that they must be initialized and updated with one of the enumerators:
 
 ```
-struct boss {
+enum Fruit {
+   FRUIT_APPLE,
+   FRUIT_ORANGE,
+   FRUIT_PEAR
+};
+
+script "Main" open {
+   enum Fruit f = FRUIT_PEAR; // Works fine. Initializer is an enumerator.
+   f = 2; // Error: value assigned not an enumerator.
+}
+```
+
+---
+
+If you don't want to type the `enum` keyword when declaring an enumeration variable, you can name the enumeration with a <a href="#type-names">type name</a>. This will implicitly create a <a href="#type-aliases">type alias</a> that refers to the enumeration:
+
+```
+enum FruitT {
+   FRUIT_APPLE,
+   FRUIT_ORANGE,
+   FRUIT_PEAR
+};
+
+FruitT f = FRUIT_PEAR; // Same as: enum FruitT f = FRUIT_PEAR;
+```
+
+---
+
+The last enumerator can have a comma after it:
+
+```
+enum {
+   FRUIT_APPLE,
+   FRUIT_ORANGE,
+   FRUIT_PEAR, // Comma here is allowed.
+};
+```
+
+<h3>Structures</h3>
+
+Structures work much like in C:
+
+```
+// Declare a structure.
+struct Boss {
    int id;
    str name;
 };
-```
 
-Here, the structure is named <code>boss</code>. It contains two members: an integer named <code>id</code> and a string named <code>name</code>.
+// Declare and initialize a structure variable.
+struct Boss bigBoss = { 123, "Really Mean Boss" };
 
---
-
-A structure is used as a variable type. When a variable of a structure type is created, the variable will contain every member of the structure. If multiple variables of the same structure type are created, each variable will have its own copy of the members.
-
-```
-struct boss big_boss;
-```
-
-In the example above, we create a variable named <code>big\_boss</code>. The type of this variable is <code>struct boss</code>, the structure we made earlier. When specifying the type, notice we use the <code>struct</code> keyword plus the name of the structure we want to use.
-
---
-
-The dot operator is used to access a member. A member can be modified like any other variable.
-
-```
-struct boss big_boss;
-
-script 1 open {
-   // Modify members:
-   big_boss.id = 123;
-   big_boss.name = "Really Mean Boss";
-   // View members:
-   Print( s: "Boss ID is ", i: big_boss.id );     // Output: Boss ID is 123
-   Print( s: "Boss name is ", s: big_boss.name ); // Output: Boss name is Really Mean Boss
+script "Main" open {
+   // Output: Boss ID is 123
+   Print( s: "Boss ID is ", d: bigBoss.id );
+   // Output: Boss name is Really Mean Boss
+   Print( s: "Boss name is ", s: bigBoss.name );
 }
 ```
 
-In the example above, we use the dot operator to access the <code>id</code> member and change its value to 123. We do the same for the <code>name</code> member, changing its value to <code>"Really Mean Boss"</code>. We then print the values of the members, using the dot operator to access each member.
-
---
-
-To initialize a variable of a structure type, the brace initializer is used. The first value in the initializer will be the starting value of the first member, the second value will be the starting value of the second member, and so on.
+If you don't want to type the `struct` keyword when declaring a structure variable, you can name the structure with a <a href="#type-names">type name</a>. This will implicitly create a <a href="#type-aliases">type alias</a> that refers to the structure:
 
 ```
-struct boss big_boss = { 123, "Really Mean Boss" };
-
-script 1 open {
-   // View members:
-   Print( s: "Boss ID is ", i: big_boss.id );     // Output: Boss ID is 123
-   Print( s: "Boss name is ", s: big_boss.name ); // Output: Boss name is Really Mean Boss
-}
-```
-
-The example above and the example in the previous section are similar. The difference is how the members get their values. In the example above, we assign the values of the members when we create the variable. In the example in the previous section, we first create the variable, and later assign the values.
-
---
-
-A member can be an array or a structure, or both.
-
-```
-struct boss_list {
-   struct boss bosses[ 10 ];
-   int count;
+struct BossT {
+   int id;
+   str name;
 };
 
-// `list` initialized with a single boss.
-struct boss_list list = {
-   { { 123, "Really Mean Boss" } },
-   1
-};
-
-script 1 open {
-   // Add second boss:
-   list.bosses[ 1 ].id = 321;
-   list.bosses[ 1 ].name = "Spooky Boss";
-   ++list.count;
-}
+BossT bigBoss;      // Same as: struct BossT bigBoss;
+BossT bosses[ 10 ]; // Same as: struct BossT bosses[ 10 ];
 ```
-
-In the example above, we create a structure named <code>boss_list</code>. This structure has a member named <code>bosses</code> that is an array, and this array can hold 10 <code>boss</code> elements. The next member is an integer member named <code>count</code>, the number of bosses.
-
-We create a variable named <code>list</code> using this new structure. The outermost braces initialize the <code>list</code> variable. Th middle braces initialize the <code>bosses</code> member, an array. The innermost braces initialize the first element of the array, a <code>boss</code> structure.
-
-## Scope
-
-__Note__: This section needs redoing.
-
-In bcc, names of objects follow scoping rules.
-
-A scope is a set of names, each name referring to some object&#8212;a variable say. The same name can be used to refer to some other object&#8212;such as a constant&#8212;as long as it's not in the same scope. Anywhere in your code, some scope is active. When you create a variable, say, the name of the variable is placed in the active scope.
-
-A scope is commonly created by a code block, the statement delimited by braces ({}). At the start of a code block, a new scope is created. This new scope is now the active scope. The previous scope is still there, but is now the parent of the new scope. At the end of the code block, the active scope is destroyed, and the parent scope becomes the active scope again.
-
-When using a name, the compiler will first search the active scope. If the name is not found, the parent scope is then searched. This continues until the top scope is reached. (The __top scope__ is the first scope made and the last scope searched. It is the scope containing objects like scripts and functions.) Through this process, the first instance of the name found is the instance that will be used to retrieve an object.
-
-<h6>Code:</h6>
-<pre>
-<i>#include</b> "zcommon.acs"</i>
-
-// In scope #0 (top scope)
-<b>int</b> a = 0;
-
-<b>script</b> 1 <b>open</b> {
-   // In scope #1
-   Print( i: a );
-   <b>int</b> a = 1;
-   {
-      // In scope #2
-      <b>int</b> a = 2;
-      Print( i: a );
-   }
-   Print( i: a );
-}
-</pre>
-
-<h6>Output:</h6>
-<pre>
-0
-2
-1
-</pre>

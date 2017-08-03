@@ -9,6 +9,7 @@
 * [Namespaces](https://github.com/wormt/bcc/wiki/Namespaces)
 * [Declarations](https://github.com/wormt/bcc/wiki/Declarations)
 * [References](https://github.com/wormt/bcc/wiki/References)
+* [Types](https://github.com/wormt/bcc/wiki/Types)
 * [Expressions](https://github.com/wormt/bcc/wiki/Expressions)
   * [Logical AND/OR](https://github.com/wormt/bcc/wiki/Expressions#logical-andor)
   * [Conditional Operator](https://github.com/wormt/bcc/wiki/Expressions#conditional-operator)

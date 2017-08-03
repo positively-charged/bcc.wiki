@@ -23,3 +23,4 @@
 ##### BCC
 * [Command-Line Options](https://github.com/wormt/bcc/wiki/CommandLineOptions)
 * [Credits](https://github.com/wormt/bcc/wiki/Credits)
+* [Resources](https://github.com/wormt/bcc/wiki/Resources)

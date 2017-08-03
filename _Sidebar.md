@@ -1,5 +1,4 @@
 * [Home](https://github.com/wormt/bcc/wiki)
-* [Credits](https://github.com/wormt/bcc/wiki/Credits)
 
 ##### BCS
 * [Grammar](https://github.com/wormt/bcc/wiki/Grammar)
@@ -23,3 +22,4 @@
 
 ##### BCC
 * [Command-Line Options](https://github.com/wormt/bcc/wiki/CommandLineOptions)
+* [Credits](https://github.com/wormt/bcc/wiki/Credits)

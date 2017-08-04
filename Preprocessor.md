@@ -57,3 +57,36 @@ script "Main" open {
    LOOP( Print( s: "Hello, World" ), 10 );
 }
 ```
+
+#### Predefined macros
+
+Along with the standard C predefined macros, BCS defines a few of its own macros:
+
+<table width="100%">
+   <tr>
+      <th>Macro</th>
+      <th>Description</th>
+   </tr>
+   <tr>
+      <td><code>__IMPORTED__</code></td>
+      <td>
+         <p>When a library is #imported, during the preprocessing of the library, the <code>__IMPORTED__</code> macro is present. Any file #included by the library will also see the <code>__IMPORTED__</code> macro. The value of the <code>__IMPORTED__</code> macro is <code>1</code>.</p>
+         <p>The <code>__IMPORTED__</code> macro can be used to do different things depending on whether the library is being compiled or is imported:</p>
+         <pre><code>#ifdef __IMPORTED__
+   // Do something when the library is imported.
+#else
+   // Do something when the library is being compiled.
+#endif</code></pre>
+         </td>
+   </tr>
+   <tr>
+      <td><code>__INCLUDED__</code></td>
+      <td>
+         <p>When a file is #included, during the preprocessing of the file, the <code>__INCLUDED__</code> macro is present. The value of the <code>__INCLUDED__</code> macro is <code>1</code>.</p>
+         <p>The following example uses the <code>__INCLUDED__</code> macro to force the user to #include a file:</p>
+<pre><code>#ifndef __INCLUDED__
+   #error this file must be #included 
+#endif</code></pre>
+      </td>
+   </tr>
+</dl>

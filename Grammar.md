@@ -916,7 +916,7 @@ Certain identifiers are reserved by the language and are used in specific ways. 
 
 ##### Context-sensitive keywords
 
-The following identifiers are keywords only in specific places.
+The following identifiers are keywords only in specific places:
 
 1. `bluereturn`
 1. `clientside`

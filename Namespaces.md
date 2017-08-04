@@ -38,6 +38,24 @@ namespace Test {
 }
 ```
 
+---
+
+In a namespace, the magic identifier, `__NAMESPACE__`, is present. `__NAMESPACE__` is a string that contains the full name of the namespace where `__NAMESPACE__` is used. The upmost namespace does not have an actual name, so when `__NAMESPACE__` is used in the upmost namespace, the empty string (`""`) is returned.
+
+The following example uses `__NAMESPACE__`. Note that the string returned is in lowercase because identifiers in ACS and BCS get lowercased during compilation. 
+
+```
+namespace A.B.C {
+   script 1 open {
+      Print( s: __NAMESPACE__ ); // Output: a.b.c
+   }
+}
+
+script 2 open {
+   Print( s: __NAMESPACE__ ); // Output:
+}
+```
+
 <h4>Qualifiers</h4>
 
 There are two namespace qualifiers: `typeaware` and `blockscoping`. You specify these when declaring a namespace block. The qualifiers affect only the namespace block that they are attached to; other blocks which are part of the same namespace are not affected. The order of the qualifiers does not matter.

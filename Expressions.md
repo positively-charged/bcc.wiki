@@ -79,12 +79,12 @@ script "Main" open {
 
 <h5>Digit separator</h5>
 
-To improve readability of long numbers, an underscore can be used to separate digits into easily recognizable groups:
+To improve readability of long numbers, a single quotation mark (`'`) can be used to separate digits into easily recognizable groups:
 
 ```
 script "Main" open {
-   Print( d: 2_000_000_000 ); // Output: 2000000000
-   Print( d: 0b_1101_0111_0100_0110 ); // Output: 55110
+   Print( d: 2'000'000'000 ); // Output: 2000000000
+   Print( d: 0b'1101'0111'0100'0110 ); // Output: 55110
 }
 ```
 

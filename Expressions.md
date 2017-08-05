@@ -66,14 +66,14 @@ script "Main" open {
 
 <h5>Radix constants</h5>
 
-Like ACS, BCS supports radix constants, which allow you to specify the base of the number. The base can range from 2 to 36. The valid digits are, 0 to 9, and after that, `a` to `z`. The base and the number are separated by `r` (`_` in ACS):
+Like ACS, BCS supports radix constants, which allow you to specify the base of the number. The base can range from 2 to 36. The valid digits are, 0 to 9, and after that, `a` to `z`. The base and the number are separated by `r` (works only in BCS) or `_` (works in both BCS and ACS):
 
 ```
 script "Main" open {
    Print( d: 2r101 ); // Base-2 (Binary). Output: 5
    Print( d: 8r123 ); // Base-8 (Octal). Output: 83
-   Print( d: 16rFF ); // Base-16 (Hexadecimal). Output: 255
-   Print( d: 36rZZ ); // Base-36. Output: 1295
+   Print( d: 16_FF ); // Base-16 (Hexadecimal). Output: 255
+   Print( d: 36_ZZ ); // Base-36. Output: 1295
 }
 ```
 

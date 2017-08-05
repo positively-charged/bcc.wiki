@@ -95,3 +95,58 @@
     <td>Delete all cached library files.</td>
   </tr>
 </table>
+
+### Using BCC with SLADE
+
+#### Prelude
+
+Before we set up BCC with SLADE, in your BCC folder, make sure the `lib\acs\` folder contains the zcommon.acs files. You can get the latest version of the zcommon.acs files here: <p>
+* [zcommon.acs](https://github.com/rheit/acc/blob/master/zcommon.acs)
+* [zspecial.acs](https://github.com/rheit/acc/blob/master/zspecial.acs)
+* [zdefs.acs](https://github.com/rheit/acc/blob/master/zdefs.acs)
+* [zwvars.acs](https://github.com/rheit/acc/blob/master/zwvars.acs)
+
+#### Setting up BCC
+
+[SLADE](https://github.com/sirjuddington/SLADE) can use BCC as an ACS compiler. The following steps describe how to configure SLADE to use BCC:
+
+<ol>
+  <li>Start SLADE</li>
+  <li>Open the SLADE Preferences window</li>
+  <li>Open the Scripting page, then open the ACS page</li>
+  <li>Press the Browse button, go to your BCC folder and select the BCC executable file</li>
+  <li>Press Apply</li>
+</ol>
+
+#### Compiling BCS code
+
+By default, SLADE will execute BCC in ACS mode. At the time of this writing, using the latest available version of SLADE ([3.1.2 beta 4](https://github.com/sirjuddington/SLADE/releases/tag/3.1.2_b4)), there is no proper way to pass command-line arguments to a compiler, which is needed in order to select the BCS mode. There is a hacky way of making SLADE compile BCS code. The following steps list this procedure:
+
+<ol>
+  <li>Make sure SLADE is closed</li>
+  <li>
+    Open the SLADE configuration file
+    <p>On my Windows machine, the configuration file is located at the following path, where <i>account</i> is my account name:</p>
+    <pre>C:\Users\<i>acount</i>\AppData\Roaming\SLADE3\slade3.cfg</pre>
+  </li>
+  <li>In the configuration file, locate the <code>path_acc_libs</code> configuration parameter</li>
+  <li>
+    Add <code>.\" -x bcs -one-column -i \".</code> between the quotation marks
+    <p>The line should now look like this:</p>
+    <pre>path_acc_libs                    ".\" -x bcs -one-column -i \"."</pre>
+    <p>If there is already data between the quotation marks, then go to the end of the data, add a <code>;</code>, then add the above data. The line should then look like this:</p>
+    <pre>path_acc_libs                    "some_other_data;.\" -x bcs -one-column -i \"."</pre>
+    <p>If you want to pass more arguments to the compiler, add them after the <code>-one-column</code> argument.</p>
+  </li>
+  <li>Save and close the configuration file</li>
+  <li>Start SLADE</li>
+</ol>
+
+##### Removing the hack
+
+1. Start SLADE
+1. Open the SLADE Preferences window
+1. Open the Scripting page, then open the ACS page
+1. In the Include Paths section, select the entry which has the value `".\" -x bcs -one-column -i \"."`
+1. Press Remove
+1. Press Apply

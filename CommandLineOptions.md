@@ -98,17 +98,26 @@
 
 ### Using BCC with SLADE
 
+[SLADE](https://github.com/sirjuddington/SLADE) supports using BCC as an ACS compiler. The following sections describe how to make SLADE use BCC. 
+
 #### Prelude
 
-Before we set up BCC with SLADE, in your BCC folder, make sure the `lib\acs\` folder contains the zcommon.acs files. You can get the latest version of the zcommon.acs files here: <p>
-* [zcommon.acs](https://github.com/rheit/acc/blob/master/zcommon.acs)
-* [zspecial.acs](https://github.com/rheit/acc/blob/master/zspecial.acs)
-* [zdefs.acs](https://github.com/rheit/acc/blob/master/zdefs.acs)
-* [zwvars.acs](https://github.com/rheit/acc/blob/master/zwvars.acs)
+Before we set up BCC with SLADE, we need to do a couple of things:
 
-#### Setting up BCC
+1. Get the latest version of BCC
 
-[SLADE](https://github.com/sirjuddington/SLADE) can use BCC as an ACS compiler. The following steps describe how to configure SLADE to use BCC:
+   Download the [latest version](https://github.com/wormt/bcc/releases/latest) of BCC. Create a new folder, naming it whatever you want. Then extract the contents of the ZIP file into the folder you just created. 
+1. Set up the zcommon.acs files
+
+   In your BCC folder, make sure the `lib\acs\` folder contains the zcommon.acs files. You can get the latest version of the zcommon.acs files here: <p>
+   * [zcommon.acs](https://github.com/rheit/acc/blob/master/zcommon.acs)
+   * [zspecial.acs](https://github.com/rheit/acc/blob/master/zspecial.acs)
+   * [zdefs.acs](https://github.com/rheit/acc/blob/master/zdefs.acs)
+   * [zwvars.acs](https://github.com/rheit/acc/blob/master/zwvars.acs)
+
+#### Setting up BCC with SLADE
+
+The following steps describe how to configure SLADE to use BCC:
 
 <ol>
   <li>Start SLADE</li>
@@ -129,14 +138,19 @@ By default, SLADE will execute BCC in ACS mode. At the time of this writing, usi
     <p>On my Windows machine, the configuration file is located at the following path, where <i>account</i> is my account name:</p>
     <pre>C:\Users\<i>acount</i>\AppData\Roaming\SLADE3\slade3.cfg</pre>
   </li>
-  <li>In the configuration file, locate the <code>path_acc_libs</code> configuration parameter</li>
+  <li>
+    In the configuration file, locate the line for the <code>path_acc_libs</code> configuration parameter
+    <p>The line will look similar to the following: </p>
+    <pre>path_acc_libs                    ""</pre>
+    <p>There might be data between the quotation marks. This is fine. You can proceed to the next step.</p>
+  </li>
   <li>
     Add <code>.\" -x bcs -one-column -i \".</code> between the quotation marks
     <p>The line should now look like this:</p>
     <pre>path_acc_libs                    ".\" -x bcs -one-column -i \"."</pre>
     <p>If there is already data between the quotation marks, then go to the end of the data, add a <code>;</code>, then add the above data. The line should then look like this:</p>
     <pre>path_acc_libs                    "some_other_data;.\" -x bcs -one-column -i \"."</pre>
-    <p>If you want to pass more arguments to the compiler, add them after the <code>-one-column</code> argument.</p>
+    <p><em>Optional:</em> if you want to pass more arguments to the compiler, add them after the <code>-one-column</code> argument.</p>
   </li>
   <li>Save and close the configuration file</li>
   <li>Start SLADE</li>
@@ -150,3 +164,4 @@ By default, SLADE will execute BCC in ACS mode. At the time of this writing, usi
 1. In the Include Paths section, select the entry which has the following value: `".\" -x bcs -one-column -i \"."`
 1. Press Remove
 1. Press Apply
+1. Restart SLADE

@@ -77,7 +77,7 @@
     * [Cache options](https://github.com/wormt/bcc/wiki/CommandLineOptions#cache-options)
   * [Using BCC with SLADE](https://github.com/wormt/bcc/wiki/CommandLineOptions#using-bcc-with-slade)
     * [Prelude](https://github.com/wormt/bcc/wiki/CommandLineOptions#prelude)
-    * [Setting up BCC](https://github.com/wormt/bcc/wiki/CommandLineOptions#setting-up-bcc)
+    * [Setting up BCC with SLADE](https://github.com/wormt/bcc/wiki/CommandLineOptions#setting-up-bcc-with-slade)
     * [Compiling BCS code](https://github.com/wormt/bcc/wiki/CommandLineOptions#compiling-bcs-code)
       * [Removing the hack](https://github.com/wormt/bcc/wiki/CommandLineOptions#removing-the-hack)
 * [Resources](https://github.com/wormt/bcc/wiki/Resources)

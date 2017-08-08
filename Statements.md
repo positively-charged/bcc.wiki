@@ -166,3 +166,90 @@ script "Main" open {
 
 The `static assert` statement executes at compile time. If the condition is
 `false`, the compiler outputs an error message and aborts compilation.
+
+## Message-building Blocks
+
+For functions that take a message argument, functions like `Print()`,
+message-building blocks allow you to dynamically create the message:
+select what text will form the message, in what order, and in what quantity.
+Message-building blocks offer more flexibility than specifying a sequence
+of comma-separated message items.
+
+A message-building block begins with the `buildmsg` keyword, followed by an
+expression between parentheses, and ends with a block, which is called the body of a
+message-building block:
+
+```
+script "Main" open {
+   buildmsg ( Print() ) {
+      Append( s: "abc", d: 123, c: '!' );
+   }
+   // Output: abc123!
+}
+```
+
+A message-building block evaluates its expression. The expression should contain calls
+to `Print()`-like functions. For a call to actually use a message-building block, the call must not
+have a message argument. The body of a message-building block is executed for every call that uses
+the message-building block.
+
+In the body of a message-building block, a special function called `Append()` becomes visible.
+You use `Append()` to output the content of the message. `Append()` supports all of the cast
+types that are supported by `Print()`.
+
+The following example is a little more interesting. In this example, a border is drawn below a message:
+
+```
+script "Main" open {
+   buildmsg ( Print() ) {
+      str text = "Message-building blocks are awesome!";
+      Append( s: text, c: '\n' );
+      for ( let int i = 0; i < StrLen( text ); ++i ) {
+         Append( c: '*' );
+      }
+   }
+   // Output: Message-building blocks are awesome!
+   //         ************************************
+}
+```
+
+For functions that take arguments after the message argument, functions like `HudMessage()`, the
+semicolon (`;`) that separates the message argument from the rest of the arguments must not be specified:
+
+```
+#include "zcommon.h"
+
+script "Main" open {
+   buildmsg ( HudMessage( HUDMSG_PLAIN, 1, CR_BLUE, 1.5, 0.5, 5.0 ) ) {
+      Append( s: "abc", d: 123, c: '!' );
+   }
+   // Output: abc123!
+}
+```
+
+The following example shows how to use `StrParam()` with a message-building block:
+
+```
+script "Main" open {
+   str s;
+   buildmsg ( s = StrParam() ) {
+      Append( s: "abc", d: 123, c: '!' );
+   }
+   // `s` now contains the string "123abc!"
+}
+```
+
+A message-building block can be combined with a return statement. The value returned is the result of the expression:
+
+```
+str CreateMessage() {
+   return buildmsg ( StrParam() ) {
+      Append( s: "abc", d: 123, c: '!' );
+   }
+}
+
+script "Main" open {
+   Print( s: CreateMessage() );
+   // Output: 123abc!
+}
+```

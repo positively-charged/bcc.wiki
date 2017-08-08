@@ -33,6 +33,7 @@
   * [Foreach Loop](https://github.com/wormt/bcc/wiki/Statements#foreach-loop)
   * [Goto](https://github.com/wormt/bcc/wiki/Statements#goto)
   * [Assertions](https://github.com/wormt/bcc/wiki/Statements#assertions)
+  * [Message-building Blocks](https://github.com/wormt/bcc/wiki/Statements#message-building-blocks)
 * [References](https://github.com/wormt/bcc/wiki/References)
   * [Array references](https://github.com/wormt/bcc/wiki/References#array-references)
   * [Structure variable references](https://github.com/wormt/bcc/wiki/References#structure-variable-references)

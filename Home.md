@@ -26,7 +26,6 @@
   * [Nested functions](https://github.com/wormt/bcc/wiki/Functions#nested-functions)
     * [Technical details](https://github.com/wormt/bcc/wiki/Functions#technical-details)
   * [Anonymous functions](https://github.com/wormt/bcc/wiki/Functions#anonymous-functions)
-  * [Message-building functions](https://github.com/wormt/bcc/wiki/Functions#message-building-functions)
 * [Scripts](https://github.com/wormt/bcc/wiki/Scripts)
 * [Statements](https://github.com/wormt/bcc/wiki/Statements)
   * [Variable Declaration as Condition](https://github.com/wormt/bcc/wiki/Statements#variable-declaration-as-condition)

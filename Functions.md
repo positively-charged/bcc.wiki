@@ -168,26 +168,26 @@ much a penalty for performance critical code.
 
 _Calling a nested function recursively too many times will eventually crash the game._
 
-<h4>Anonymous functions</h4>
+<h4>Function literals</h4>
+
+##### Syntax
 
 <pre>
-( function msgbuild { [<i>statements</i>] } )
-( function { [<i>statements</i>] } )
-( { [<i>statements</i>] } )
+( <i>return-type</i> <i>parameter-list</i> ) { <b>[</b><i>statements</i><b>]</b> }
 </pre>
 
-You can declare and call a nested function at the same time. Only the body can be specified; the nested function will be implicitly defined as having no name, no parameters, and `auto` as the return type. Such a nested function is called an <em>anonymous function</em>. An anonymous function must be placed between parentheses:
+You can declare and call a nested function at the same time. Such a nested function is called a <em>function literal</em>:
 
 ```
 script "Main" open {
-   Print( s: "Sum: ", d: ( {
+   Print( s: "Sum: ", d: ( auto() ) {
       int sum = 0, i = 1;
       while ( i <= 10 ) {
          sum = sum + i;
          ++i;
       }
       return sum;
-   } )() ); // Output: Sum: 55
+   }() ); // Output: Sum: 55
 }
 ```
 

@@ -56,14 +56,12 @@ script 2 open {
 }
 ```
 
-<h4>Qualifiers</h4>
+<h4>Strict behavior</h4>
 
-There are two namespace qualifiers: `typeaware` and `blockscoping`. You specify these when declaring a namespace block. The qualifiers affect only the namespace block that they are attached to; other blocks which are part of the same namespace are not affected. The order of the qualifiers does not matter.
-
-The `typeaware` qualifier enables [strong types](#strong-types). It tells the compiler not to implicitly cast values of a primitive type to [`raw`](#raw-type):
+The `strict` qualifier enables [strong types](https://github.com/wormt/bcc/wiki/Types). It tells the compiler not to implicitly cast values of a primitive type to [`raw`](https://github.com/wormt/bcc/wiki/Types#raw-type):
 
 ```
-typeaware namespace Test {
+strict namespace Test {
    script "Main" open {
       int value1 = "abc"; // Error: initializer of wrong type.
       str value2 = "abc"; // All good.
@@ -71,10 +69,10 @@ typeaware namespace Test {
 }
 ```
 
-The `blockscoping` qualifier enables [block scoping](#block-scoping). For every local declaration, the `let` keyword is implied, so you don't need to specify it:
+The `strict` qualifier also enables [block scoping](https://github.com/wormt/bcc/wiki/Declarations#block-scoping). For every local declaration, the `let` keyword is implied, so you don't need to specify it:
 
 ```
-blockscoping namespace Test {
+strict namespace Test {
    script "Main" open {
       int var = 123;
       {
@@ -84,11 +82,11 @@ blockscoping namespace Test {
 }
 ```
 
-If you don't want to use namespaces but still want strong types and block scoping, you can wrap your code in a _nameless_ namespace block and qualify it with the desired qualifiers. The nameless namespace block will have the name of the parent namespace block; if there is no parent block, the nameless namespace block will be a part of the upmost namespace: 
+If you don't want to use namespaces but still want strong types and block scoping, you can wrap your code in a _nameless_ namespace block and qualify it with `strict`. The nameless namespace block will have the name of the parent namespace block; if there is no parent block, the nameless namespace block will be a part of the upmost namespace: 
 
 ```
 // This namespace block is part of the upmost namespace.
-typeaware blockscoping namespace {
+strict namespace {
    // Value and variable must have the same type:
    int a = ( int ) "abc";
    script "Main" open {

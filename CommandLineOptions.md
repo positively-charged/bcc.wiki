@@ -56,7 +56,7 @@
       <ul>
         <li><b>acs</b> (ACS as defined by the latest version of <a href="https://github.com/rheit/acc">acc</a>)</li>
         <li><b>acs95</b> (ACS as originally defined for Hexen)</li>
-        <li><b>bcs</b> (See <a href="#bcs">BCS</a>)</li>
+        <li><b>bcs</b> (See BCS section)</li>
       </ul>
       If a language is not explicitly specified, the compiler will determine the language based on the file extension of the source file. If the file extension is <code>.bcs</code>, the language will be <b>bcs</b>; otherwise, <b>acs</b>.
     </td>

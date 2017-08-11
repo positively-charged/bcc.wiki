@@ -145,7 +145,7 @@ the return type from the returned value. If no value is returned, the return
 type will be `void`:
 
 ```
-typeaware namespace {
+strict namespace {
 
 script "Main" open {
    auto F1() {} // Same as: void F1() {}

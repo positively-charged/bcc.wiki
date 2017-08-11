@@ -93,11 +93,11 @@ script "Main" open {
 }
 ```
 
-In a namespace block qualified with `blockscoping`, the `let` keyword is implied, so you get block scoping by default:
+In a namespace block qualified with `strict`, the `let` keyword is implied, so you get block scoping by default:
 
 ```
 // In a namespace block, the `let` keyword is not necessary.
-blockscoping namespace {
+strict namespace {
 
 script "Main" open {
    int var = 123;
@@ -118,7 +118,7 @@ script "Main" open {
 When the variable type is `auto`, the compiler will deduce the type of the variable from its initializer. The variable type will be whatever the type of the initializer is. For example, if the variable is initialized with an integer such as 123, the type of the variable will be `int`; or if the variable is initialized with a string, the type of the variable will be `str`:
 
 ```
-typeaware namespace {
+strict namespace {
 
 script "Main" open {
    auto number = 123;    // Same as: int number = 123;
@@ -134,7 +134,7 @@ script "Main" open {
 When an enumerator is the initializer, the base type of the enumeration will be selected as the variable type. If you want the enumeration itself to be the variable type, use `auto enum`:
 
 ```
-typeaware namespace {
+strict namespace {
 
 script "Main" open {
    enum FruitT { APPLE, ORANGE, PEAR };
@@ -208,7 +208,7 @@ enum {
 An enumeration has a base type. The value of every enumerator will be of the base type. By default, `int` is the base type, but you can change it. If `int` is not the base type, then you must explicitly set the value of every enumerator:
 
 ```
-typeaware namespace {
+strict namespace {
 
 enum : str {
    FRUIT_APPLE = "Apple",

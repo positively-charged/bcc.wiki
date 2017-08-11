@@ -11,14 +11,14 @@ To be compatible with ACS, the `raw` type is introduced. The `raw` type behaves 
 * A value of `raw` type can be assigned to a variable of any primitive type, and a variable of `raw` type can accept a value of any primitive type.
 * In binary operations, when one operand is of `raw` type and the other is of primitive type, the operand of primitive type is implicitly casted to the `raw` type.
 
-A value of primitive type gets implicitly casted to `raw`. In a namespace block qualified with `typeaware`, no such implicit casting occurs.
+A value of primitive type gets implicitly casted to `raw`. In a namespace block qualified with `strict`, no such implicit casting occurs.
 
 <h4>Casts</h4>
 
 You can force the compiler to treat a value of one type as a value of another type:
 
 ```
-typeaware namespace {
+strict namespace {
 
 script "Main" open {
    Print( d: ( int ) "abc" );
@@ -255,7 +255,7 @@ In binary operations, the operands must be of the same type.
 The `str` type has a function called `length()`. This function returns the length of the string:
 
 ```
-typeaware namespace {
+strict namespace {
 
 script "Main" open {
    // Same as: Print( d: StrLen( "Hello, World!" ) );
@@ -270,7 +270,7 @@ script "Main" open {
 An array has a function called `length()`. This function returns the length of the array dimension:
 
 ```
-typeaware namespace {
+strict namespace {
 
 int a[] = { 1, 2, 3 };
 
